@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi Plan</title>
+  <meta name="description" content="Recetas, comidas del día y entreno con porciones a tu medida.">
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mi Plan">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="titulo">Hoy</h1>
+    <button id="avatar" class="avatar" data-accion="perfiles" aria-label="Personas y ajustes">+</button>
+  </header>
+
+  <main id="main"></main>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button data-vista="hoy"><span aria-hidden="true">🍽️</span>Hoy</button>
+    <button data-vista="recetas"><span aria-hidden="true">📖</span>Recetas</button>
+    <button data-vista="entreno"><span aria-hidden="true">🏋️</span>Entreno</button>
+    <button data-vista="progreso"><span aria-hidden="true">📈</span>Progreso</button>
+  </nav>
+
+  <dialog id="hoja" class="hoja" aria-label="Detalle">
+    <div class="hoja-barra"><button class="btn icono" data-cerrar aria-label="Cerrar">×</button></div>
+    <div id="hoja-contenido" class="hoja-contenido"></div>
+  </dialog>
+  <input id="archivo" type="file" accept="application/json,.json" hidden>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
