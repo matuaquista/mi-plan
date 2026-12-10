@@ -22,6 +22,7 @@ function desdeClave(k) { const [a, m, d] = k.split("-").map(Number); return new 
 function hoyClave() { return clave(new Date()); }
 function sumarDias(k, n) { const d = desdeClave(k); d.setDate(d.getDate() + n); return clave(d); }
 function fechaLarga(k) { const d = desdeClave(k); return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; }
+const mayus = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function fechaCorta(k) { const d = desdeClave(k); return `${d.getDate()}/${d.getMonth() + 1}`; }
 const kcalDe = (m) => 4 * m.p + 4 * m.c + 9 * m.g;
 const perfil = () => S.perfiles.find((p) => p.id === S.activo) || null;
@@ -181,7 +182,7 @@ function vistaHoy(pf) {
   return `
     <div class="dia-nav">
       <button class="btn icono" data-accion="dia" data-n="-1" aria-label="Día anterior">‹</button>
-      <div><strong>${esHoy ? "Hoy, " : ""}${fechaLarga(k)}</strong><small>${conDesayuno(pf, k) ? "Día con desayuno" : "Día de ayuno: la primera comida es el almuerzo"}</small></div>
+      <div><strong>${esHoy ? "Hoy, " + fechaLarga(k) : mayus(fechaLarga(k))}</strong><small>${conDesayuno(pf, k) ? "Día con desayuno" : "Día de ayuno: la primera comida es el almuerzo"}</small></div>
       <button class="btn icono" data-accion="dia" data-n="1" aria-label="Día siguiente">›</button>
     </div>
     ${esHoy ? "" : `<button class="btn link" data-accion="dia-hoy">Volver a hoy</button>`}

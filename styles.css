@@ -55,7 +55,7 @@ button.card { display: flex; width: 100%; text-align: left; align-items: center;
 
 /* Hoy */
 .dia-nav { display: flex; align-items: center; justify-content: space-between; text-align: center; margin-bottom: 8px; }
-.dia-nav strong { text-transform: capitalize; display: block; }
+.dia-nav strong { display: block; }
 .resumen .barra-fila, .barra-fila { display: flex; justify-content: space-between; align-items: baseline; font-size: .95rem; gap: 8px; }
 .barra { height: 10px; background: var(--borde); border-radius: 99px; overflow: hidden; margin: 6px 0 12px; }
 .barra i { display: block; height: 100%; background: var(--verde); border-radius: 99px; transition: width .3s; }
@@ -70,7 +70,7 @@ button.card { display: flex; width: 100%; text-align: left; align-items: center;
 .comida-acciones .btn { flex: 1; }
 .comida.hecha { opacity: .6; }
 .comida.hecha strong { text-decoration: line-through; }
-.check { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--suave); min-height: 44px; }
+.check { flex-direction: row; display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--suave); min-height: 44px; }
 .check input { width: 22px; height: 22px; accent-color: var(--verde); margin: 0; }
 
 /* Recetas */
